@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alodokter Booking System</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #0088cc; color: white; border: none; cursor: pointer; border-radius: 4px; font-size: 16px; }
+        button:disabled { background-color: #cccccc; cursor: not-allowed; }
+        .message { margin-top: 20px; padding: 10px; display: none; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+    <h2>Book an Appointment</h2>
+
+    <form id="bookingForm">
+        <div class="form-group">
+            <label for="doctorId">Doctor ID</label>
+            <input type="text" id="doctorId" required placeholder="e.g., 1">
+        </div>
+        <div class="form-group">
+            <label for="patientId">Patient ID</label>
+            <input type="text" id="patientId" required placeholder="e.g., 1">
+        </div>
+        <div class="form-group">
+            <label for="startTime">Start Time</label>
+            <!-- Using datetime-local directly might not contain timezone, we will append Z or use UTC -->
+            <input type="datetime-local" id="startTime" required>
+        </div>
+        <div class="form-group">
+            <label for="endTime">End Time</label>
+            <input type="datetime-local" id="endTime" required>
+        </div>
+        <button type="submit" id="submitBtn">Book Appointment</button>
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageDiv = document.getElementById('message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Client-side debounce to prevent accidental double clicks visually
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Booking...";
+            messageDiv.style.display = 'none';
+
+            // Extract values and append 'Z' to treat them as UTC for simplicity in this MVP
+            const payload = {
+                doctor_id: document.getElementById('doctorId').value,
+                patient_id: document.getElementById('patientId').value,
+                start_time: new Date(document.getElementById('startTime').value).toISOString(),
+                end_time: new Date(document.getElementById('endTime').value).toISOString()
+            };
+
+            try {
+                const response = await fetch('/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.innerText = `Success! Appointment booked (Status: ${data.status})`;
+                    form.reset();
+                } else {
+                    messageDiv.className = 'message error';
+                    // Parse meaningful errors from the API
+                    messageDiv.innerText = `Error: ${data.error || (data.errors ? data.errors.join(', ') : 'Unknown error')}`;
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.innerText = 'Network error. Please try again.';
+            } finally {
+                // Re-enable button after 500ms to allow correcting errors/retrying legitimately
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Book Appointment";
+                }, 500);
+                messageDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
