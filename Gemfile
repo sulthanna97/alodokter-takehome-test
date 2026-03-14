@@ -49,4 +49,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "rspec-rails", "~> 7.0"
+
+  # Rack Attack for rate limiting
+  gem "rack-attack", "~> 6.8"
 end
