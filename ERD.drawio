@@ -1,0 +1,34 @@
+<mxfile host="65bd71144e">
+    <diagram id="erd_booking_system" name="Alodokter ERD">
+        <mxGraphModel dx="711" dy="556" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="doc" value="&lt;b&gt;Doctor&lt;/b&gt;&lt;hr&gt;&lt;u&gt;doctor_id&lt;/u&gt; (PK)&lt;br&gt;name&lt;br&gt;specialty" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=5;spacingLeft=10;fillColor=none;strokeColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="80" width="160" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="pat" value="&lt;b&gt;Patient&lt;/b&gt;&lt;hr&gt;&lt;u&gt;patient_id&lt;/u&gt; (PK)&lt;br&gt;name&lt;br&gt;contact_info" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=5;spacingLeft=10;fillColor=none;strokeColor=#FFFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="80" width="160" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="app" value="&lt;b&gt;Appointment&lt;/b&gt;&lt;hr&gt;&lt;u&gt;appointment_id&lt;/u&gt; (PK)&lt;br&gt;doctor_id (FK)&lt;br&gt;patient_id (FK)&lt;br&gt;start_time&lt;br&gt;end_time&lt;br&gt;status&lt;hr&gt;&lt;i&gt;Indexes:&lt;/i&gt;&lt;br&gt;idx_appointment_on_doctor_id&lt;br&gt;idx_appointments_on_patient_doctor_start idx_appointment_on_patient_id&lt;br&gt;&lt;hr&gt;&lt;i&gt;Constraint :&lt;br&gt;&lt;/i&gt;GiST(doctor_id, tsrange)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=5;spacingLeft=10;fillColor=none;strokeColor=#FFFFFF;gradientColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="280" width="250" height="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;endArrow=ERmany;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" parent="1" source="doc" target="app" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;endArrow=ERmany;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" parent="1" source="pat" target="app" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" value="1 to Many" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+                    <mxGeometry x="210" y="290" width="60" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="1 to Many" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+                    <mxGeometry x="610" y="290" width="60" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="Im using PostgreSQL as the database because it has PostgreSQL Exclusion Constraint which is a highly&amp;nbsp;robust, database-level rule designed specifically to prevent overlapping schedules for this task." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+                    <mxGeometry x="200" y="550" width="410" height="70" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
